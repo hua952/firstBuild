@@ -15,7 +15,10 @@ public:
 	void  setSrcDir (const char* v);
 	const char*  configFileName ();
 	void  setConfigFileName (const char* v);
+    bool  genSetFun ();
+    void  setGenSetFun (bool v);
 private:
+    bool  m_genSetFun{false};
 	std::unique_ptr <char[]>  m_configFileName;
 	std::unique_ptr <char[]>  m_srcDir;
 	std::unique_ptr <char[]>  m_projectHome;

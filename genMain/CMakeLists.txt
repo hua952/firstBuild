@@ -27,7 +27,7 @@ target_include_directories(${prjName} PRIVATE
 							${CMAKE_SOURCE_DIR}/common/src
 							${CMAKE_SOURCE_DIR}/cLog/src
 							PRIVATE ${RAPIDXML_INCLUDE_DIRS}
-							PRIVATE fmt::fmt-header-only
+                            PRIVATE fmt::fmt-header-only
                            )
 message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
 target_link_libraries(${prjName} PRIVATE  common cLog)

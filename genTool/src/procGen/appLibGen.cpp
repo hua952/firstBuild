@@ -14,7 +14,7 @@
 #define FMT_HEADER_ONLY
 #include <fmt/core.h>
 #include <fmt/ostream.h>
-
+#include <format>
 #include "xmlGlobalLoad.h"
 #include "tSingleton.h"
 #include "rLog.h"
@@ -263,7 +263,9 @@ int  appLibGen:: genWorkerMgrCpp ()
 			serVar<<R"(if (i == )"<<serverGroupId <<R"() {
 				m_)"<<pName<<R"(.first = std::make_unique<)"<<pName<<R"([]>(serverGroups[i].runNum);
 				for (decltype (serverGroups[i].runNum) j = 0; j < serverGroups[i].runNum; j++) {
-					m_allServers [serverGroups[i].beginId + j] = m_)"<<pName<<R"(.first.get() + j;
+                    auto pS = m_)"<<pName<<R"(.first.get() + j;
+                    pS->setServerName (")"<<pName<<R"(");
+					m_allServers [serverGroups[i].beginId + j] = pS;
 				}
 			} )";
 		}
@@ -710,6 +712,7 @@ int   appLibGen:: cmakeListsGen ()
     do {
 		auto& rGlobalFile = tSingleton<globalFile>::single ();
 		auto appName = m_appData. appName (); // rMod.appName ();
+        auto bWinmm = m_appData.winmm();
 		std::string strFile = homeDir ();
 		strFile += "CMakeLists.txt";
 		
@@ -802,6 +805,11 @@ elseif (WIN32)
 	add_executable ()"<<appName<<R"( ${mainSrcS} ${osSrc})
 target_link_libraries()"<<appName<<R"( PRIVATE
 	common
+    )";
+    if (bWinmm) {
+        os<<"winmm ";
+    }
+    os<<R"(
 	${mainLibS}
 	)
 
@@ -1176,6 +1184,7 @@ int main(int cArg, char** argS)
 int  appLibGen:: writeWinDep ()
 {
     int  nRet = 0;
+    auto& rAppFile = m_appData;
     do {
 		std::string strFile = srcDir ();
 		strFile += "/win";
@@ -1186,9 +1195,16 @@ int  appLibGen:: writeWinDep ()
 			nRet = 1;
 			break;
 		}
+
+        auto bWinmm = rAppFile.winmm();
+        
 		os<<R"(#include <Winsock2.h>
 #include <windows.h>
-
+)";
+if(bWinmm) {
+    os<<"#include <mmsystem.h>)";
+}
+os<<R"(
 int   beginMain(int argC, char** argV)
 {
     int   nRet = 0;
@@ -1204,6 +1220,11 @@ int   beginMain(int argC, char** argV)
 		if (err != 0) {
 			nRet = 1;
 		}
+        )";
+        if (bWinmm) {
+            os<<"   timeBeginPeriod(1);";
+        }
+os<<R"(
     } while (0);
     return nRet;
 }
@@ -1211,6 +1232,11 @@ int   beginMain(int argC, char** argV)
 void endMain()
 {
     do {
+    )";
+    if (bWinmm) {
+        os<<"   timeEndPeriod(1);";
+    }
+os<<R"(
     } while (0);
 })";
     } while (0);

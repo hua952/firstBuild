@@ -41,8 +41,8 @@ file(GLOB rcS src/*.rc)
 set(osSrc)
 set(firstBuildDirDef ${CMAKE_SOURCE_DIR}/../firstBuildInstall)
 
-if(DEFINED ENV{firstBuildDir})
-    set(firstBuildDirDef "$ENV{firstBuildDir}")
+if(DEFINED ENV{firstBuildInstall})
+    set(firstBuildDirDef $ENV{firstBuildInstall})
 endif()
 
 set(firstBuildDir "${firstBuildDirDef}" CACHE PATH "Path of firstBuild install")

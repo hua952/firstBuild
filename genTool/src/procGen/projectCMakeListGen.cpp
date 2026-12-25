@@ -73,8 +73,8 @@ project(${myProjectName})
 
 set(firstBuildDirDef ${CMAKE_SOURCE_DIR}/../../firstBuildInstall)
 
-if(DEFINED ENV{firstBuildDir})
-    set(firstBuildDirDef "$ENV{firstBuildDir}")
+if(DEFINED ENV{firstBuildInstall})
+    set(firstBuildDirDef $ENV{firstBuildInstall})
 endif()
 
 set(firstBuildDir "${firstBuildDirDef}" CACHE PATH "Path of firstBuild install")
@@ -83,8 +83,8 @@ message(STATUS "最终firstBuildDir是: ${firstBuildDir}")
 
 set(appFrameDirDef ${CMAKE_SOURCE_DIR}/../../firstBuildInstall)
 
-if(DEFINED ENV{appFrameDir})
-    set(appFrameDirDef "$ENV{appFrameDir}")
+if(DEFINED ENV{appFrameInstall})
+    set(appFrameDirDef $ENV{appFrameInstall})
 endif()
 
 set(appFrameDir "${appFrameDirDef}" CACHE PATH "Path of appFrame install")

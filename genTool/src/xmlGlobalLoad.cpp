@@ -462,6 +462,10 @@ int   xmlGlobalLoad:: onceAppLoad (rapidxml::xml_node<char>* pApp, std::shared_p
 			auto dwSetp = atoi (pRearEnd->value());
 			pA->setNetType((ubyte)dwSetp);
 		}
+        auto pWinmm = pApp->first_attribute("winmm");
+		if (pWinmm) {
+			pA->setWinmm(atoi(pWinmm->value()));
+		}
 		auto& rV = rApp->argS ();
 		for (auto pArg = pApp->first_node ("appArg");
 			pArg; pArg = pArg->next_sibling()) {

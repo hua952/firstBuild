@@ -56,6 +56,16 @@ void toWordStr (std::string& str)
 	str = strT.get();
 }
 
+bool  configSrcGen:: genSetFun ()
+{
+    return m_genSetFun;
+}
+
+void  configSrcGen:: setGenSetFun (bool v)
+{
+    m_genSetFun = v;
+}
+
 int  configSrcGen:: writeClassH ()
 {
     int  nRet = 0;
@@ -98,8 +108,10 @@ public:
 				writeDataType = "const char*";
 			}
 			auto pWordName = pItem->wordItemName();
-			ssF<<"  "<<writeDataType<<"  "<<itemName<<" ();"<<std::endl
-				<<"  "<<"void  set"<<pWordName<<" ("<<writeDataType<<" v);"<<std::endl;
+			ssF<<"  "<<writeDataType<<"  "<<itemName<<" () const;"<<std::endl;
+            if(genSetFun()){
+			    ssF<<"  "<<"void  set"<<pWordName<<" ("<<writeDataType<<" v);"<<std::endl;
+            }
 
 			writeDataType = pItem->itemType ();
 			if (1 == dataType) {
@@ -233,26 +245,27 @@ int  configSrcGen:: writeClassCpp ()
 			if (pCommit) {
 				dumpOs<<R"++(<<R"--(  ## )++"<<pCommit<<R"**(   )--")**";
 			}
-			dumpOs<<"<<std::endl;"<<std::endl;
-			funOs<<writeDataType<<"  "<<pClassName<<"::"<<itemName<<" ()"<<std::endl
-				<<"{"<<std::endl
-				<<"    return "<<memberItemName;
-			if (BigDataType_string == dataType) {
-				funOs<<".get()";
-			}
-			funOs<<";"<<std::endl
-				<<"}"<<std::endl<<std::endl;
-			
-			funOs<<"void  "<<pClassName<<"::set"<<pWordName<<" ("<<writeDataType<<" v)"<<std::endl
-				<<"{"<<std::endl;
-			if (BigDataType_string == dataType) {
-				funOs<<"	strCpy(v, "<<memberItemName<<")";
-			} else {
-				funOs<<"	"<<memberItemName<<" = v";
-			}
-			funOs<<";"<<std::endl
-				<<"}"<<std::endl<<std::endl;
-			
+            dumpOs<<"<<std::endl;"<<std::endl;
+            funOs<<writeDataType<<"  "<<pClassName<<"::"<<itemName<<" () const"<<std::endl
+                <<"{"<<std::endl
+                <<"    return "<<memberItemName;
+            if (BigDataType_string == dataType) {
+                funOs<<".get()";
+            }
+            funOs<<";"<<std::endl
+                <<"}"<<std::endl<<std::endl;
+
+            if(genSetFun()){
+                funOs<<"void  "<<pClassName<<"::set"<<pWordName<<" ("<<writeDataType<<" v)"<<std::endl
+                    <<"{"<<std::endl;
+                if (BigDataType_string == dataType) {
+                    funOs<<"	strCpy(v, "<<memberItemName<<")";
+                } else {
+                    funOs<<"	"<<memberItemName<<" = v";
+                }
+                funOs<<";"<<std::endl
+                    <<"}"<<std::endl<<std::endl;
+            }	
 			std::stringstream& ssVR = *pSSVr;
 
 			ssVR<<R"(		if (strKey == ")"<<itemName<<R"(") {

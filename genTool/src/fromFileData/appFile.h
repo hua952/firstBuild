@@ -51,7 +51,10 @@ public:
     void  setSrcPath (const char* v);
     const char*  appUserWorkerMgrClassName ();
     void  setAppUserWorkerMgrClassName (const char* v);
+    bool  winmm ();
+    void  setWinmm (bool v);
 private:
+    bool  m_winmm{false};
     std::unique_ptr <char[]>  m_appUserWorkerMgrClassName;
     std::unique_ptr <char[]>  m_srcPath;
     std::unique_ptr <char[]>  m_genPath;

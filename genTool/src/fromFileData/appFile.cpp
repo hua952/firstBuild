@@ -245,3 +245,13 @@ void  appFile:: setAppUserWorkerMgrClassName (const char* v)
     strCpy (v, m_appUserWorkerMgrClassName);
 }
 
+bool  appFile:: winmm ()
+{
+    return m_winmm;
+}
+
+void  appFile:: setWinmm (bool v)
+{
+    m_winmm = v;
+}
+

@@ -13,6 +13,7 @@ int main (int nC, char* argS [])
 	
 	do {
 		auto& rC = std::cout;
+		auto& rConfig = configSrcGen::mgr ();
 
 		std::string incDir = R"(${firstBuildDir}/include/firstBuild)";
 		std::string libDir = R"(${firstBuildDir}/lib)";
@@ -41,6 +42,8 @@ int main (int nC, char* argS [])
 				projectName = retS[1];
 			} else if (strcmp(retS[0], "className") == 0) {
 				className = retS[1];
+			} else if (strcmp(retS[0], "genSet") == 0) {
+				rConfig.setGenSetFun (atoi(retS[1]));
 			}
 		}
 		if (!strFile.empty()) {
@@ -97,7 +100,6 @@ int main (int nC, char* argS [])
 		
 		rMgr.setIncludeDir (incDir.c_str());
 		rMgr.setLibDir (libDir.c_str());
-		auto& rConfig = configSrcGen::mgr ();
 		nR = rConfig.startGen ();
 		if (nR) {
 			nRet = 3;
